@@ -1,0 +1,87 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Archivo Black", "JetBrains Mono", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+}
+
+:root {
+  --background: oklch(0.16 0.005 240);
+  --foreground: oklch(0.95 0.005 240);
+  --card: oklch(0.19 0.005 240);
+  --card-foreground: oklch(0.95 0.005 240);
+  --muted: oklch(0.24 0.005 240);
+  --muted-foreground: oklch(0.55 0.01 240);
+  --accent: oklch(0.68 0.21 38);
+  --accent-foreground: oklch(0.16 0.005 240);
+  --primary: oklch(0.68 0.21 38);
+  --primary-foreground: oklch(0.16 0.005 240);
+  --border: oklch(0.28 0.005 240);
+  --ring: oklch(0.68 0.21 38);
+  --grid: oklch(0.22 0.005 240);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    background-image:
+      /* Micro dot grid */
+      radial-gradient(circle at 1px 1px, oklch(0.35 0.01 240 / 0.45) 1px, transparent 0),
+      /* Technical architectural grid lines */
+      linear-gradient(to right, oklch(0.24 0.005 240 / 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.24 0.005 240 / 0.5) 1px, transparent 1px),
+      /* Ambient top-right accent glow */
+      radial-gradient(circle 900px at 90% 10%, oklch(0.68 0.21 38 / 0.16), transparent 70%),
+      /* Ambient mid-left cool tone glow */
+      radial-gradient(circle 700px at 10% 45%, oklch(0.45 0.12 210 / 0.1), transparent 65%),
+      /* Ambient bottom accent glow */
+      radial-gradient(circle 900px at 50% 90%, oklch(0.68 0.21 38 / 0.12), transparent 75%);
+    background-size: 24px 24px, 72px 72px, 72px 72px, 100% 100%, 100% 100%, 100% 100%;
+    background-attachment: fixed;
+    background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
+  }
+  ::selection { background: var(--accent); color: var(--accent-foreground); }
+}
+
+@utility text-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
